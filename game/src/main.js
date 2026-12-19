@@ -200,7 +200,9 @@ function setScene(name) {
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // Clamp both ways: a tab-switch hitch must not teleport the plane, and a
+  // duplicate timestamp must not freeze physics for a frame.
+  const dt = Math.max(0.001, Math.min(0.05, (now - last) / 1000)); last = now;
   const time = now / 1000;
   if (state.banner && time > state.bannerUntil) state.banner = '';
   if (state.phase === 'fly' && !state.paused && !state.hold) {
@@ -231,6 +233,8 @@ function frame(now) {
     ctx.fillStyle = 'rgba(10,8,16,0.45)'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#ffe9cf'; ctx.font = 'bold 44px "Segoe UI",system-ui,sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('❚❚ Paused — P to resume', W / 2, H / 2);
+    ctx.font = '600 20px "Segoe UI",system-ui,sans-serif'; ctx.fillStyle = '#ffd9a8';
+    ctx.fillText('M mute · R restart mission · H help', W / 2, H / 2 + 42);
   }
 }
 showMenu();
