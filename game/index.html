@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder &amp; Salt — Volcano Mail Run</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1a0f14;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  #overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .card{pointer-events:auto;background:linear-gradient(160deg,rgba(43,18,16,.92),rgba(20,16,34,.94));border:2px solid #ffb35c;border-radius:18px;padding:26px 34px;max-width:640px;width:min(92vw,640px);color:#ffe9cf;box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
+  .card h1{margin:0 0 2px;font-size:44px;letter-spacing:.5px;color:#ffd9a0;text-shadow:0 3px 0 #7a2d12}
+  .card h2{margin:0 0 12px;font-size:17px;font-weight:600;color:#ffb35c;letter-spacing:3px;text-transform:uppercase}
+  .card p{margin:8px 0;line-height:1.45;font-size:15px}
+  .missions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 6px}
+  button{pointer-events:auto;font:inherit;font-weight:700;border-radius:11px;border:2px solid #ffb35c;background:#57220f;color:#ffe9cf;padding:11px 10px;cursor:pointer;font-size:15px}
+  button:hover{background:#8a3a14}
+  button.primary{background:linear-gradient(180deg,#ff9a3c,#e85d17);color:#fff7ea;font-size:19px;padding:13px 34px;border-color:#ffd9a0}
+  .keys{font-size:13px;color:#f4c99a;line-height:1.7}
+  .keys b{color:#fff;background:#3a2418;border:1px solid #8a5a34;border-bottom-width:3px;border-radius:5px;padding:0 6px}
+  #status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Cinder and Salt volcano mail flight game: steer the biplane with mouse or keys, fly through rings, drop cargo, light beacons and land on island runways"></canvas>
+<div id="overlay"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
